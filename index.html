@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alight Motion Pro · Neobrutalism</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  
+  <!-- Google Identity Services -->
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #f7f2e9;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Inter', sans-serif;
+      padding: 1.5rem;
+      background-image: radial-gradient(circle at 20% 30%, #f0e6d8 0%, #d9cdbc 100%);
+    }
+
+    .card {
+      max-width: 560px;
+      width: 100%;
+      background: #fcf9f2;
+      padding: 2rem 1.8rem 2.5rem;
+      border-radius: 20px;
+      border: 3px solid #1e1e24;
+      box-shadow: 12px 12px 0 #1e1e24;
+      transition: 0.15s ease;
+    }
+
+    .card:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 16px 16px 0 #1e1e24;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #ffe54c;
+      color: #1e1e24;
+      font-weight: 800;
+      font-size: 0.7rem;
+      letter-spacing: 0.3px;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      border: 2px solid #1e1e24;
+      box-shadow: 4px 4px 0 #1e1e24;
+      margin-bottom: 1.2rem;
+      text-transform: uppercase;
+    }
+
+    h1 {
+      color: #1e1e24;
+      font-weight: 800;
+      font-size: 2.3rem;
+      letter-spacing: -1px;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+
+    h1 span {
+      background: #1e1e24;
+      color: #ffe54c;
+      padding: 0 0.3rem;
+      display: inline-block;
+      border: 2px solid #1e1e24;
+      box-shadow: 4px 4px 0 #1e1e24;
+      transform: rotate(-1deg);
+    }
+
+    .subhead {
+      color: #2d2d34;
+      font-weight: 600;
+      font-size: 0.95rem;
+      margin-bottom: 1.8rem;
+      background: #e6ddd0;
+      padding: 0.6rem 1.2rem;
+      border: 2px solid #1e1e24;
+      border-radius: 30px;
+      display: inline-block;
+      box-shadow: 4px 4px 0 #1e1e24;
+    }
+
+    .auth-toggle {
+      display: flex;
+      gap: 0.5rem;
+      background: #e6ddd0;
+      border-radius: 60px;
+      padding: 0.4rem;
+      border: 2px solid #1e1e24;
+      margin-bottom: 1.8rem;
+      box-shadow: inset 2px 2px 0 #b8aa99;
+    }
+
+    .auth-toggle button {
+      flex: 1;
+      background: transparent;
+      border: none;
+      padding: 0.7rem 0.8rem;
+      border-radius: 40px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #1e1e24;
+      cursor: pointer;
+      transition: 0.1s ease;
+      font-family: 'Inter', sans-serif;
+      border: 2px solid transparent;
+    }
+
+    .auth-toggle button.active {
+      background: #1e1e24;
+      color: #ffe54c;
+      border: 2px solid #1e1e24;
+      box-shadow: 4px 4px 0 #1e1e24;
+      transform: translate(-2px, -2px);
+    }
+
+    .auth-toggle button:hover:not(.active) {
+      background: #d6cbbc;
+      transform: scale(0.97);
+    }
+
+    .form-group {
+      margin-bottom: 1.3rem;
+    }
+
+    label {
+      display: block;
+      color: #1e1e24;
+      font-weight: 700;
+      font-size: 0.85rem;
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.2px;
+    }
+
+    .input-wrap {
+      display: flex;
+      align-items: center;
+      background: #fffcf5;
+      border: 3px solid #1e1e24;
+      border-radius: 40px;
+      padding: 0 1.2rem;
+      box-shadow: 6px 6px 0 #1e1e24;
+      transition: 0.1s ease;
+    }
+
+    .input-wrap:focus-within {
+      transform: translate(-2px, -2px);
+      box-shadow: 8px 8px 0 #1e1e24;
+    }
+
+    .input-wrap input,
+    .input-wrap textarea {
+      width: 100%;
+      background: transparent;
+      border: none;
+      padding: 0.9rem 0;
+      color: #1e1e24;
+      font-size: 0.95rem;
+      font-weight: 600;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+    }
+
+    .input-wrap textarea {
+      min-height: 70px;
+      resize: vertical;
+      padding: 0.7rem 0;
+    }
+
+    .input-wrap input::placeholder,
+    .input-wrap textarea::placeholder {
+      color: #7a6e5e;
+      font-weight: 500;
+      opacity: 0.7;
+    }
+
+    .input-icon {
+      color: #1e1e24;
+      margin-right: 0.6rem;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .btn {
+      width: 100%;
+      background: #ffe54c;
+      border: 3px solid #1e1e24;
+      padding: 0.9rem 1.5rem;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1rem;
+      color: #1e1e24;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: 0.1s ease;
+      cursor: pointer;
+      box-shadow: 8px 8px 0 #1e1e24;
+      font-family: 'Inter', sans-serif;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .btn:hover {
+      transform: translate(-3px, -3px);
+      box-shadow: 10px 10px 0 #1e1e24;
+      background: #fff06a;
+    }
+
+    .btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 4px 4px 0 #1e1e24;
+    }
+
+    .btn-secondary {
+      background: #b8d9d0;
+      box-shadow: 6px 6px 0 #1e1e24;
+    }
+
+    .btn-secondary:hover {
+      background: #c8e9df;
+      box-shadow: 8px 8px 0 #1e1e24;
+    }
+
+    .btn-success {
+      background: #8bc34a;
+      box-shadow: 6px 6px 0 #1e1e24;
+    }
+
+    .btn-success:hover {
+      background: #9ccc65;
+      box-shadow: 8px 8px 0 #1e1e24;
+    }
+
+    .btn:disabled {
+      opacity: 0.6;
+      transform: translate(0, 0) !important;
+      box-shadow: 4px 4px 0 #1e1e24 !important;
+      pointer-events: none;
+      filter: grayscale(0.2);
+    }
+
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 1.5rem 0 1.3rem;
+      color: #1e1e24;
+      font-weight: 700;
+      font-size: 0.75rem;
+      letter-spacing: 0.5px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 3px;
+      background: #1e1e24;
+      border-radius: 10px;
+    }
+
+    .divider-text {
+      padding: 0 1rem;
+      background: #fcf9f2;
+    }
+
+    .flex-row {
+      display: flex;
+      gap: 0.6rem;
+    }
+
+    .flex-row .btn {
+      width: auto;
+      flex: 1;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .status-box {
+      margin-top: 1.5rem;
+      padding: 1rem 1.4rem;
+      border-radius: 16px;
+      background: #fffcf5;
+      border: 3px solid #1e1e24;
+      box-shadow: 6px 6px 0 #1e1e24;
+      color: #1e1e24;
+      font-weight: 600;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .status-box.success {
+      background: #d4edda;
+      border-color: #1e1e24;
+      box-shadow: 6px 6px 0 #1e1e24;
+    }
+
+    .status-box.error {
+      background: #f8d7da;
+      border-color: #1e1e24;
+      box-shadow: 6px 6px 0 #1e1e24;
+    }
+
+    .status-box .label {
+      font-weight: 800;
+      color: #1e1e24;
+      display: block;
+      margin-bottom: 0.3rem;
+      font-size: 0.7rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      background: #1e1e24;
+      color: #ffe54c;
+      display: inline-block;
+      padding: 0.1rem 0.8rem;
+      border-radius: 20px;
+      border: 2px solid #1e1e24;
+    }
+
+    .account-preview {
+      margin-top: 0.8rem;
+      background: #e6ddd0;
+      border-radius: 16px;
+      padding: 0.8rem 1.2rem;
+      font-family: 'Inter', monospace;
+      font-size: 0.8rem;
+      color: #1e1e24;
+      border: 2px solid #1e1e24;
+      box-shadow: 4px 4px 0 #1e1e24;
+      font-weight: 600;
+    }
+
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid #1e1e24;
+      border-top: 3px solid #ffe54c;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .footer-note {
+      margin-top: 1.5rem;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #3d3529;
+      text-align: center;
+      background: #e6ddd0;
+      padding: 0.5rem;
+      border-radius: 30px;
+      border: 2px solid #1e1e24;
+      box-shadow: 4px 4px 0 #1e1e24;
+    }
+
+    .auth-switch {
+      text-align: center;
+      margin-top: 1.2rem;
+      color: #1e1e24;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .auth-switch a {
+      color: #1e1e24;
+      background: #ffe54c;
+      padding: 0.2rem 0.8rem;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 800;
+      border: 2px solid #1e1e24;
+      box-shadow: 3px 3px 0 #1e1e24;
+      transition: 0.1s ease;
+      cursor: pointer;
+    }
+
+    .auth-switch a:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 5px 5px 0 #1e1e24;
+    }
+
+    .user-greeting {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.5rem;
+      padding: 0.6rem 1.2rem;
+      background: #e6ddd0;
+      border-radius: 60px;
+      border: 3px solid #1e1e24;
+      box-shadow: 6px 6px 0 #1e1e24;
+    }
+
+    .user-greeting span {
+      color: #1e1e24;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .user-greeting .logout-btn {
+      background: #ffb3b3;
+      border: 3px solid #1e1e24;
+      color: #1e1e24;
+      font-weight: 800;
+      font-size: 0.75rem;
+      cursor: pointer;
+      padding: 0.3rem 1.2rem;
+      border-radius: 40px;
+      box-shadow: 4px 4px 0 #1e1e24;
+      transition: 0.1s ease;
+      text-transform: uppercase;
+    }
+
+    .user-greeting .logout-btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #1e1e24;
+      background: #ff9e9e;
+    }
+
+    .user-greeting .logout-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 2px 2px 0 #1e1e24;
+    }
+
+    .info-text {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #2d2d34;
+      background: #e6ddd0;
+      padding: 0.4rem 1rem;
+      border-radius: 30px;
+      border: 2px solid #1e1e24;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+
+    .ai-chat-box {
+      margin-top: 1.5rem;
+      background: #fffcf5;
+      border: 3px solid #1e1e24;
+      border-radius: 20px;
+      padding: 1.2rem;
+      box-shadow: 6px 6px 0 #1e1e24;
+    }
+
+    .ai-chat-box .ai-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: #1e1e24;
+      margin-bottom: 0.8rem;
+    }
+
+    .ai-chat-box .ai-messages {
+      max-height: 150px;
+      overflow-y: auto;
+      margin-bottom: 0.8rem;
+      padding-right: 4px;
+    }
+
+    .ai-chat-box .ai-messages::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .ai-chat-box .ai-messages::-webkit-scrollbar-thumb {
+      background: #1e1e24;
+      border-radius: 10px;
+    }
+
+    .ai-message {
+      padding: 0.6rem 1rem;
+      border-radius: 16px;
+      margin-bottom: 0.5rem;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 2px solid #1e1e24;
+    }
+
+    .ai-message.user {
+      background: #e6ddd0;
+      margin-left: 20%;
+      text-align: right;
+    }
+
+    .ai-message.ai {
+      background: #ffe54c;
+      margin-right: 20%;
+    }
+
+    .ai-chat-box .ai-input-wrap {
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .ai-chat-box .ai-input-wrap input {
+      flex: 1;
+      background: #fffcf5;
+      border: 3px solid #1e1e24;
+      border-radius: 40px;
+      padding: 0.7rem 1.2rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+      color: #1e1e24;
+      outline: none;
+      font-family: 'Inter', sans-serif;
+      box-shadow: 4px 4px 0 #1e1e24;
+    }
+
+    .ai-chat-box .ai-input-wrap input::placeholder {
+      color: #7a6e5e;
+      opacity: 0.7;
+    }
+
+    .ai-chat-box .ai-input-wrap .btn {
+      width: auto;
+      padding: 0.7rem 1.2rem;
+      font-size: 0.8rem;
+      box-shadow: 4px 4px 0 #1e1e24;
+      flex-shrink: 0;
+    }
+
+    .ai-chat-box .ai-input-wrap .btn:hover {
+      transform: translate(-2px, -2px);
+      box-shadow: 6px 6px 0 #1e1e24;
+    }
+
+    .page {
+      display: none;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    .section-title {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #1e1e24;
+      margin: 1.2rem 0 0.8rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .section-title .line {
+      flex: 1;
+      height: 3px;
+      background: #1e1e24;
+      border-radius: 10px;
+    }
+
+    .google-btn-wrapper {
+      display: flex;
+      justify-content: center;
+      margin: 0.5rem 0;
+    }
+
+    #googleButton, #googleButtonRegister {
+      min-height: 50px;
+      min-width: 200px;
+    }
+
+    @media (max-width: 480px) {
+      .card {
+        padding: 1.5rem 1rem 2rem;
+      }
+      h1 {
+        font-size: 1.8rem;
+      }
+      .flex-row {
+        flex-direction: column;
+      }
+      .flex-row .btn {
+        width: 100%;
+      }
+      .ai-chat-box .ai-input-wrap {
+        flex-direction: column;
+      }
+      .ai-chat-box .ai-input-wrap .btn {
+        width: 100%;
+      }
+      .ai-message.user {
+        margin-left: 10%;
+      }
+      .ai-message.ai {
+        margin-right: 10%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="card" id="app">
+  
+  <!-- ============================================================ -->
+  <!-- PAGE 1: LOGIN / DAFTAR (AWALAN) -->
+  <!-- ============================================================ -->
+  <div id="pageAuth" class="page active">
+    <div class="badge">🔐 AKUN</div>
+    <h1>Alight Motion <span>Pro</span></h1>
+    <div class="subhead">Login dulu · baru akses premium</div>
+
+    <div class="auth-toggle" id="authToggle">
+      <button class="active" data-mode="login">Login</button>
+      <button data-mode="register">Daftar</button>
+    </div>
+
+    <div id="loginForm" class="auth-form">
+      <div class="form-group">
+        <label for="loginEmail">📧 Email</label>
+        <div class="input-wrap">
+          <span class="input-icon">@</span>
+          <input type="email" id="loginEmail" placeholder="contoh@email.com" value="demo@onlyy.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="loginPassword">🔒 Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">•</span>
+          <input type="password" id="loginPassword" placeholder="Minimal 6 karakter" value="123456">
+        </div>
+      </div>
+      <button class="btn" id="loginBtn">🚀 Login</button>
+      
+      <!-- Divider -->
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-text">ATAU</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- Google Login Button -->
+      <div class="google-btn-wrapper">
+        <div id="googleButton"></div>
+      </div>
+
+      <div class="auth-switch">
+        Belum punya akun? <a id="switchToRegister">Daftar sekarang</a>
+      </div>
+    </div>
+
+    <div id="registerForm" class="auth-form hidden">
+      <div class="form-group">
+        <label for="registerEmail">📧 Email</label>
+        <div class="input-wrap">
+          <span class="input-icon">@</span>
+          <input type="email" id="registerEmail" placeholder="contoh@email.com">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="registerPassword">🔒 Password</label>
+        <div class="input-wrap">
+          <span class="input-icon">•</span>
+          <input type="password" id="registerPassword" placeholder="Minimal 6 karakter">
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="registerConfirm">🔒 Konfirmasi</label>
+        <div class="input-wrap">
+          <span class="input-icon">•</span>
+          <input type="password" id="registerConfirm" placeholder="Ulangi password">
+        </div>
+      </div>
+      <button class="btn" id="registerBtn">✨ Daftar</button>
+      
+      <!-- Divider -->
+      <div class="divider">
+        <span class="divider-line"></span>
+        <span class="divider-text">ATAU</span>
+        <span class="divider-line"></span>
+      </div>
+
+      <!-- Google Login Button -->
+      <div class="google-btn-wrapper">
+        <div id="googleButtonRegister"></div>
+      </div>
+
+      <div class="auth-switch">
+        Sudah punya akun? <a id="switchToLogin">Login di sini</a>
+      </div>
+    </div>
+
+    <div id="authStatus" class="status-box hidden">
+      <span class="label" id="authStatusLabel">Status</span>
+      <div class="message" id="authStatusMessage">—</div>
+    </div>
+  </div>
+
+  <!-- ============================================================ -->
+  <!-- PAGE 2: EMAIL TUJUAN + PEMBUATAN + AI (SETELAH LOGIN) -->
+  <!-- ============================================================ -->
+  <div id="pageMain" class="page">
+    <div class="user-greeting">
+      <span>👋 Halo, <strong id="userEmailDisplay">user</strong></span>
+      <button class="logout-btn" id="logoutBtn">Logout</button>
+    </div>
+
+    <div class="badge">⚡ PREMIUM GENERATOR</div>
+    <h1>Alight Motion <span>Pro</span></h1>
+    <div class="subhead">Buat akun premium & aktivasi</div>
+
+    <!-- ====== FORM PEMBUATAN AKUN PREMIUM ====== -->
+    <div class="section-title">
+      <span>📝 Buat Akun Premium</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="createName">👤 Nama Pengguna</label>
+      <div class="input-wrap">
+        <span class="input-icon">✦</span>
+        <input type="text" id="createName" placeholder="Masukkan nama" value="User Premium">
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="createEmail">📧 Email Premium</label>
+      <div class="input-wrap">
+        <span class="input-icon">@</span>
+        <input type="email" id="createEmail" placeholder="email@example.com" value="demo@onlyy.com">
+      </div>
+    </div>
+
+    <div class="flex-row">
+      <button class="btn btn-success" id="createAccountBtn">
+        <span>✨</span> Buat Akun
+      </button>
+      <button class="btn btn-secondary" id="resetFormBtn">
+        <span>🔄</span> Reset
+      </button>
+    </div>
+
+    <div id="createStatus" class="status-box hidden">
+      <span class="label" id="createStatusLabel">Status</span>
+      <div class="message" id="createStatusMessage">—</div>
+    </div>
+
+    <!-- ====== DIVIDER ====== -->
+    <div class="divider">
+      <span class="divider-line"></span>
+      <span class="divider-text">ATAU</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <!-- ====== MAGIC LINK (tetap ada) ====== -->
+    <div class="form-group">
+      <label for="emailInput">🔗 Kirim Magic Link</label>
+      <div class="input-wrap">
+        <span class="input-icon">📧</span>
+        <input type="email" id="emailInput" placeholder="tujuan@email.com" value="demo@onlyy.com">
+      </div>
+    </div>
+
+    <button class="btn" id="sendMagicBtn">
+      <span>🔗</span> Kirim Magic Link
+    </button>
+
+    <div class="divider">
+      <span class="divider-line"></span>
+      <span class="divider-text">VERIFIKASI</span>
+      <span class="divider-line"></span>
+    </div>
+
+    <div class="form-group">
+      <label for="magicInput">🔑 Magic link (dari email)</label>
+      <div class="input-wrap">
+        <span class="input-icon">✦</span>
+        <input type="text" id="magicInput" placeholder="https://onlyyapi.../verify?token=...">
+      </div>
+    </div>
+
+    <div class="flex-row">
+      <button class="btn btn-secondary" id="verifyBtn">✅ Verifikasi & Aktifkan</button>
+    </div>
+
+    <!-- Status Magic Link -->
+    <div id="statusBox" class="status-box hidden">
+      <span class="label" id="statusLabel">Status</span>
+      <div class="message" id="statusMessage">—</div>
+      <div id="accountPreview" class="account-preview hidden"></div>
+    </div>
+
+    <!-- ====== AI CHAT ====== -->
+    <div class="section-title" style="margin-top: 1.5rem;">
+      <span>🤖 Tanya AI</span>
+      <span class="line"></span>
+    </div>
+
+    <div class="ai-chat-box">
+      <div class="ai-header">
+        <span>💬</span> AI Assistant · tanya seputar Alight Motion
+      </div>
+      <div class="ai-messages" id="aiMessages">
+        <div class="ai-message ai">
+          👋 Halo! Tanya apa saja tentang Alight Motion premium, cara aktivasi, atau tips editing.
+        </div>
+      </div>
+      <div class="ai-input-wrap">
+        <input type="text" id="aiInput" placeholder="Tanyakan sesuatu...">
+        <button class="btn" id="aiSendBtn" style="width:auto; padding:0.7rem 1.2rem; font-size:0.8rem;">
+          <span>➤</span> Kirim
+        </button>
+      </div>
+    </div>
+
+    <div class="footer-note">🔹 Login dulu · buat akun premium · atau kirim magic link</div>
+  </div>
+
+</div>
+
+<script>
+  (function() {
+    // ----- DOM refs -----
+    const pageAuth = document.getElementById('pageAuth');
+    const pageMain = document.getElementById('pageMain');
+
+    const authToggle = document.getElementById('authToggle');
+    const loginForm = document.getElementById('loginForm');
+    const registerForm = document.getElementById('registerForm');
+    const loginEmail = document.getElementById('loginEmail');
+    const loginPassword = document.getElementById('loginPassword');
+    const registerEmail = document.getElementById('registerEmail');
+    const registerPassword = document.getElementById('registerPassword');
+    const registerConfirm = document.getElementById('registerConfirm');
+    const loginBtn = document.getElementById('loginBtn');
+    const registerBtn = document.getElementById('registerBtn');
+    const switchToRegister = document.getElementById('switchToRegister');
+    const switchToLogin = document.getElementById('switchToLogin');
+    const authStatus = document.getElementById('authStatus');
+    const authStatusLabel = document.getElementById('authStatusLabel');
+    const authStatusMessage = document.getElementById('authStatusMessage');
+    const userEmailDisplay = document.getElementById('userEmailDisplay');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    const createName = document.getElementById('createName');
+    const createEmail = document.getElementById('createEmail');
+    const createAccountBtn = document.getElementById('createAccountBtn');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+    const createStatus = document.getElementById('createStatus');
+    const createStatusLabel = document.getElementById('createStatusLabel');
+    const createStatusMessage = document.getElementById('createStatusMessage');
+
+    const emailInput = document.getElementById('emailInput');
+    const magicInput = document.getElementById('magicInput');
+    const sendBtn = document.getElementById('sendMagicBtn');
+    const verifyBtn = document.getElementById('verifyBtn');
+    const statusBox = document.getElementById('statusBox');
+    const statusLabel = document.getElementById('statusLabel');
+    const statusMessage = document.getElementById('statusMessage');
+    const accountPreview = document.getElementById('accountPreview');
+
+    const aiInput = document.getElementById('aiInput');
+    const aiSendBtn = document.getElementById('aiSendBtn');
+    const aiMessages = document.getElementById('aiMessages');
+
+    let currentUser = null;
+    let createdAccounts = JSON.parse(localStorage.getItem('am_created_accounts') || '[]');
+
+    // ----- Google OAuth Configuration -----
+    // Client ID untuk domain promotion.vercel.app
+    const GOOGLE_CLIENT_ID = '643821262221-o4k68103fvaj1dgu8te0g00lvgug8m0c.apps.googleusercontent.com';
+
+    // ----- Page switching -----
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+      document.getElementById(pageId).classList.add('active');
+    }
+
+    // ----- helpers status -----
+    function setAuthStatus(message, type = 'info') {
+      authStatus.classList.remove('hidden', 'success', 'error');
+      if (type === 'success') authStatus.classList.add('success');
+      else if (type === 'error') authStatus.classList.add('error');
+      authStatusLabel.textContent = type.toUpperCase();
+      authStatusMessage.textContent = message;
+    }
+    function clearAuthStatus() { authStatus.classList.add('hidden'); }
+
+    function setStatus(message, type = 'info', accountData = null) {
+      statusBox.classList.remove('hidden', 'success', 'error');
+      if (type === 'success') statusBox.classList.add('success');
+      else if (type === 'error') statusBox.classList.add('error');
+      statusLabel.textContent = type.toUpperCase();
+      statusMessage.textContent = message;
+
+      if (accountData && typeof accountData === 'object') {
+        accountPreview.classList.remove('hidden');
+        accountPreview.innerHTML = `
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+            <span>🆔 <strong>${accountData.id || '—'}</strong></span>
+            <span>📧 ${accountData.email || '—'}</span>
+            <span>⭐ ${accountData.plan || 'PREMIUM'}</span>
+          </div>
+          <div style="margin-top:6px; font-size:0.75rem; font-weight:600; color:#2d2d34;">
+            ${accountData.magicLink ? '🔗 link terverifikasi' : ''}
+          </div>
+        `;
+      } else {
+        accountPreview.classList.add('hidden');
+      }
+    }
+    function clearStatus() { statusBox.classList.add('hidden'); accountPreview.classList.add('hidden'); }
+
+    function setCreateStatus(message, type = 'info') {
+      createStatus.classList.remove('hidden', 'success', 'error');
+      if (type === 'success') createStatus.classList.add('success');
+      else if (type === 'error') createStatus.classList.add('error');
+      createStatusLabel.textContent = type.toUpperCase();
+      createStatusMessage.textContent = message;
+      setTimeout(() => {
+        if (type === 'success') {
+          createStatus.classList.add('hidden');
+        }
+      }, 3000);
+    }
+
+    // ----- Google Login Handler -----
+    function handleGoogleLogin(response) {
+      const payload = parseJwt(response.credential);
+      
+      if (payload) {
+        const userData = {
+          email: payload.email,
+          name: payload.name,
+          picture: payload.picture,
+          googleId: payload.sub,
+          loginMethod: 'google'
+        };
+        
+        currentUser = userData;
+        localStorage.setItem('am_current_user', JSON.stringify(currentUser));
+        
+        const users = JSON.parse(localStorage.getItem('am_users') || '{}');
+        if (!users[payload.email]) {
+          users[payload.email] = {
+            password: 'google_oauth',
+            registeredAt: new Date().toISOString(),
+            googleId: payload.sub,
+            name: payload.name
+          };
+          localStorage.setItem('am_users', JSON.stringify(users));
+        }
+        
+        setAuthStatus(`✅ Login dengan Google berhasil! Selamat datang, ${payload.name}`, 'success');
+        setTimeout(() => {
+          showPage('pageMain');
+          userEmailDisplay.textContent = payload.email;
+          emailInput.value = payload.email;
+          createEmail.value = payload.email;
+          createName.value = payload.name || 'User';
+          clearStatus();
+        }, 500);
+      }
+    }
+
+    function parseJwt(token) {
+      try {
+        const base64Url = token.split('.')[1];
+        const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+        const jsonPayload = decodeURIComponent(atob(base64).split('').map(function(c) {
+          return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+        }).join(''));
+        return JSON.parse(jsonPayload);
+      } catch (e) {
+        console.error('Error parsing JWT:', e);
+        return null;
+      }
+    }
+
+    // ----- Initialize Google Button -----
+    function initGoogleButton() {
+      if (typeof google === 'undefined') {
+        console.warn('Google Identity Services not loaded');
+        return;
+      }
+
+      google.accounts.id.initialize({
+        client_id: GOOGLE_CLIENT_ID,
+        callback: handleGoogleLogin,
+        cancel_on_tap_outside: false
+      });
+
+      google.accounts.id.renderButton(
+        document.getElementById('googleButton'),
+        {
+          theme: 'outline',
+          size: 'large',
+          width: 250,
+          text: 'continue_with',
+          shape: 'pill'
+        }
+      );
+
+      google.accounts.id.renderButton(
+        document.getElementById('googleButtonRegister'),
+        {
+          theme: 'outline',
+          size: 'large',
+          width: 250,
+          text: 'signup_with',
+          shape: 'pill'
+        }
+      );
+    }
+
+    // ----- auth toggle -----
+    authToggle.addEventListener('click', function(e) {
+      const btn = e.target.closest('button');
+      if (!btn) return;
+      const mode = btn.dataset.mode;
+      if (!mode) return;
+      document.querySelectorAll('.auth-toggle button').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (mode === 'login') {
+        loginForm.classList.remove('hidden');
+        registerForm.classList.add('hidden');
+        clearAuthStatus();
+      } else {
+        loginForm.classList.add('hidden');
+        registerForm.classList.remove('hidden');
+        clearAuthStatus();
+      }
+    });
+
+    switchToRegister.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelector('.auth-toggle button[data-mode="register"]').click();
+    });
+    switchToLogin.addEventListener('click', (e) => {
+      e.preventDefault();
+      document.querySelector('.auth-toggle button[data-mode="login"]').click();
+    });
+
+    // ----- login -----
+    async function handleLogin() {
+      const email = loginEmail.value.trim();
+      const password = loginPassword.value.trim();
+      if (!email || !email.includes('@')) { setAuthStatus('✗ Email tidak valid', 'error'); return; }
+      if (!password || password.length < 6) { setAuthStatus('✗ Password minimal 6 karakter', 'error'); return; }
+
+      loginBtn.disabled = true;
+      loginBtn.innerHTML = `<span class="spinner"></span> Login...`;
+      clearAuthStatus();
+
+      try {
+        const users = JSON.parse(localStorage.getItem('am_users') || '{}');
+        if (users[email] && users[email].password === password) {
+          currentUser = { email, ...users[email] };
+          localStorage.setItem('am_current_user', JSON.stringify(currentUser));
+          setAuthStatus('✅ Login berhasil!', 'success');
+          setTimeout(() => {
+            showPage('pageMain');
+            userEmailDisplay.textContent = currentUser.email;
+            emailInput.value = currentUser.email;
+            createEmail.value = currentUser.email;
+            if (users[email].name) createName.value = users[email].name;
+            clearStatus();
+          }, 500);
+        } else if (users[email]) {
+          setAuthStatus('✗ Password salah', 'error');
+        } else {
+          setAuthStatus('✗ Email tidak terdaftar. Silakan daftar.', 'error');
+        }
+      } catch (err) {
+        setAuthStatus(`⚠️ Error: ${err.message}`, 'error');
+      } finally {
+        loginBtn.disabled = false;
+        loginBtn.innerHTML = '🚀 Login';
+      }
+    }
+
+    // ----- register -----
+    async function handleRegister() {
+      const email = registerEmail.value.trim();
+      const password = registerPassword.value.trim();
+      const confirm = registerConfirm.value.trim();
+      if (!email || !email.includes('@')) { setAuthStatus('✗ Email tidak valid', 'error'); return; }
+      if (!password || password.length < 6) { setAuthStatus('✗ Password minimal 6 karakter', 'error'); return; }
+      if (password !== confirm) { setAuthStatus('✗ Konfirmasi password tidak cocok', 'error'); return; }
+
+      registerBtn.disabled = true;
+      registerBtn.innerHTML = `<span class="spinner"></span> Mendaftar...`;
+      clearAuthStatus();
+
+      try {
+        const users = JSON.parse(localStorage.getItem('am_users') || '{}');
+        if (users[email]) { setAuthStatus('✗ Email sudah terdaftar. Silakan login.', 'error'); return; }
+        users[email] = { password, registeredAt: new Date().toISOString() };
+        localStorage.setItem('am_users', JSON.stringify(users));
+        currentUser = { email };
+        localStorage.setItem('am_current_user', JSON.stringify(currentUser));
+        setAuthStatus('✅ Pendaftaran berhasil!', 'success');
+        setTimeout(() => {
+          showPage('pageMain');
+          userEmailDisplay.textContent = currentUser.email;
+          emailInput.value = currentUser.email;
+          createEmail.value = currentUser.email;
+          clearStatus();
+        }, 500);
+      } catch (err) {
+        setAuthStatus(`⚠️ Error: ${err.message}`, 'error');
+      } finally {
+        registerBtn.disabled = false;
+        registerBtn.innerHTML = '✨ Daftar';
+      }
+    }
+
+    function handleLogout() {
+      currentUser = null;
+      localStorage.removeItem('am_current_user');
+      showPage('pageAuth');
+      loginPassword.value = '';
+      registerPassword.value = '';
+      registerConfirm.value = '';
+      clearStatus();
+      clearAuthStatus();
+      document.querySelector('.auth-toggle button[data-mode="login"]').click();
+    }
+
+    function checkSession() {
+      const saved = localStorage.getItem('am_current_user');
+      if (saved) {
+        try {
+          currentUser = JSON.parse(saved);
+          showPage('pageMain');
+          userEmailDisplay.textContent = currentUser.email;
+          emailInput.value = currentUser.email;
+          createEmail.value = currentUser.email;
+          if (currentUser.name) createName.value = currentUser.name;
+          clearStatus();
+          return true;
+        } catch (e) { localStorage.removeItem('am_current_user'); }
+      }
+      return false;
+    }
+
+    // ----- Create Account (Premium) -----
+    function handleCreateAccount() {
+      const name = createName.value.trim();
+      const email = createEmail.value.trim();
+
+      if (!name || name.length < 2) {
+        setCreateStatus('✗ Nama minimal 2 karakter', 'error');
+        return;
+      }
+      if (!email || !email.includes('@')) {
+        setCreateStatus('✗ Email tidak valid', 'error');
+        return;
+      }
+
+      const newAccount = {
+        id: 'PREMIUM-' + Date.now().toString().slice(-6),
+        name: name,
+        email: email,
+        plan: 'PREMIUM',
+        createdAt: new Date().toISOString(),
+        status: 'active'
+      };
+
+      createdAccounts.push(newAccount);
+      localStorage.setItem('am_created_accounts', JSON.stringify(createdAccounts));
+
+      setCreateStatus(`✅ Akun premium berhasil dibuat! ID: ${newAccount.id}`, 'success');
+      
+      const preview = document.getElementById('accountPreview');
+      preview.classList.remove('hidden');
+      preview.innerHTML = `
+        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:6px;">
+          <span>🆔 <strong>${newAccount.id}</strong></span>
+          <span>👤 ${newAccount.name}</span>
+          <span>📧 ${newAccount.email}</span>
+          <span>⭐ ${newAccount.plan}</span>
+        </div>
+        <div style="margin-top:6px; font-size:0.75rem; color:#2d2d34;">
+          ✅ Akun aktif · siap digunakan
+        </div>
+      `;
+    }
+
+    function resetForm() {
+      createName.value = currentUser ? (currentUser.name || '') : '';
+      createEmail.value = currentUser ? currentUser.email : '';
+      createStatus.classList.add('hidden');
+      document.getElementById('accountPreview').classList.add('hidden');
+    }
+
+    // ----- magic link -----
+    async function sendMagicLink(email) {
+      if (!email || !email.includes('@')) { setStatus('✗ Email tidak valid', 'error'); return null; }
+      const originalText = sendBtn.innerHTML;
+      sendBtn.disabled = true;
+      sendBtn.innerHTML = `<span class="spinner"></span> Mengirim...`;
+      clearStatus();
+      try {
+        const encodedEmail = encodeURIComponent(email);
+        const res = await fetch(`https://onlyyapi.lanncodex.my.id/api/send?email=${encodedEmail}`);
+        const data = await res.json();
+        if (data.status === 'success') {
+          setStatus(`✅ ${data.message || 'Magic link terkirim!'}`, 'success');
+          return data;
+        } else {
+          const errMsg = data.error || 'Gagal mengirim magic link';
+          setStatus(`✗ ${errMsg}`, 'error');
+          return null;
+        }
+      } catch (err) {
+        setStatus(`⚠️ Network error: ${err.message || 'Cek koneksi'}`, 'error');
+        return null;
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.innerHTML = originalText;
+      }
+    }
+
+    async function verifyMagicLink(email, magicLink) {
+      if (!email || !email.includes('@')) { setStatus('✗ Email tidak valid', 'error'); return null; }
+      if (!magicLink || magicLink.trim().length < 10) { setStatus('✗ Masukkan magic link yang valid', 'error'); return null; }
+
+      const originalText = verifyBtn.innerHTML;
+      verifyBtn.disabled = true;
+      verifyBtn.innerHTML = `<span class="spinner"></span> Verifikasi...`;
+      clearStatus();
+
+      try {
+        const payload = { email, magicLink: magicLink.trim() };
+        const res = await fetch(`https://onlyyapi.lanncodex.my.id/api/verif`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (data.status === 'success') {
+          const account = data.data?.account || { email, plan: 'PREMIUM' };
+          setStatus(`🎉 PRO AKTIF! Akun berhasil diverifikasi.`, 'success', account);
+          return account;
+        } else {
+          const errMsg = data.error || 'Verifikasi gagal, periksa link';
+          setStatus(`✗ ${errMsg}`, 'error');
+          return null;
+        }
+      } catch (err) {
+        setStatus(`⚠️ Network error: ${err.message || 'Cek koneksi'}`, 'error');
+        return null;
+      } finally {
+        verifyBtn.disabled = false;
+        verifyBtn.innerHTML = originalText;
+      }
+    }
+
+    // ----- AI Chat -----
+    function addAIMessage(text, type = 'ai') {
+      const div = document.createElement('div');
+      div.className = `ai-message ${type}`;
+      div.textContent = text;
+      aiMessages.appendChild(div);
+      aiMessages.scrollTop = aiMessages.scrollHeight;
+    }
+
+    function handleAIQuery() {
+      const query = aiInput.value.trim();
+      if (!query) return;
+
+      addAIMessage(query, 'user');
+      aiInput.value = '';
+
+      setTimeout(() => {
+        let response = '';
+        const q = query.toLowerCase();
+        
+        if (q.includes('cara') || q.includes('bagaimana') || q.includes('tutorial')) {
+          response = '📹 Untuk tutorial Alight Motion, buka YouTube atau cek channel resmi. Tips: gunakan keyframe untuk animasi smooth!';
+        } else if (q.includes('premium') || q.includes('pro') || q.includes('bayar')) {
+          response = '⭐ Premium memberi akses semua fitur: efek eksklusif, export 4K, tanpa watermark. Kamu bisa aktivasi lewat magic link di atas!';
+        } else if (q.includes('magic link') || q.includes('aktivasi')) {
+          response = '🔗 Magic link adalah tautan aktivasi yang dikirim ke email. Cukup paste link di kolom "Magic link" lalu klik Verifikasi.';
+        } else if (q.includes('export') || q.includes('render') || q.includes('save')) {
+          response = '🎬 Untuk export, klik ikon bagikan (panah) di pojok kanan atas. Pilih resolusi 4K jika sudah premium.';
+        } else if (q.includes('effect') || q.includes('efek') || q.includes('filter')) {
+          response = '🎨 Alight Motion punya 100+ efek dan filter. Coba eksplor di tab "Effects" dan "Filters". Efek premium berwarna emas.';
+        } else if (q.includes('hello') || q.includes('hi') || q.includes('hai') || q.includes('halo')) {
+          response = '👋 Halo! Ada yang bisa saya bantu tentang Alight Motion?';
+        } else if (q.includes('terima kasih') || q.includes('makasih') || q.includes('thanks')) {
+          response = '🙏 Sama-sama! Senang bisa membantu. Jangan ragu tanya lagi ya!';
+        } else {
+          response = '💡 Pertanyaan bagus! Untuk informasi lebih detail, cek dokumentasi resmi Alight Motion atau tanyakan lebih spesifik. Saya siap membantu!';
+        }
+        
+        addAIMessage(response, 'ai');
+      }, 600);
+    }
+
+    // ----- event listeners -----
+    loginBtn.addEventListener('click', handleLogin);
+    registerBtn.addEventListener('click', handleRegister);
+    logoutBtn.addEventListener('click', handleLogout);
+
+    loginPassword.addEventListener('keypress', (e) => { if (e.key === 'Enter') loginBtn.click(); });
+    registerConfirm.addEventListener('keypress', (e) => { if (e.key === 'Enter') registerBtn.click(); });
+
+    createAccountBtn.addEventListener('click', handleCreateAccount);
+    resetFormBtn.addEventListener('click', resetForm);
+    createEmail.addEventListener('keypress', (e) => { if (e.key === 'Enter') createAccountBtn.click(); });
+    createName.addEventListener('keypress', (e) => { if (e.key === 'Enter') createAccountBtn.click(); });
+
+    sendBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      await sendMagicLink(emailInput.value.trim());
+    });
+
+    verifyBtn.addEventListener('click', async (e) => {
+      e.preventDefault();
+      await verifyMagicLink(emailInput.value.trim(), magicInput.value.trim());
+    });
+
+    magicInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); verifyBtn.click(); } });
+    emailInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); sendBtn.click(); } });
+
+    aiSendBtn.addEventListener('click', handleAIQuery);
+    aiInput.addEventListener('keypress', (e) => { if (e.key === 'Enter') { e.preventDefault(); handleAIQuery(); } });
+
+    // ----- init -----
+    const hasSession = checkSession();
+    if (!hasSession) {
+      showPage('pageAuth');
+      document.querySelector('.auth-toggle button[data-mode="login"]').click();
+    }
+    clearStatus();
+    magicInput.placeholder = 'https://onlyyapi.lanncodex.my.id/verify?token=...';
+
+    // Inisialisasi Google Button setelah library siap
+    if (typeof google !== 'undefined') {
+      initGoogleButton();
+    } else {
+      const checkGoogle = setInterval(() => {
+        if (typeof google !== 'undefined') {
+          clearInterval(checkGoogle);
+          initGoogleButton();
+        }
+      }, 100);
+    }
+
+  })();
+</script>
+
+</body>
+</html>
